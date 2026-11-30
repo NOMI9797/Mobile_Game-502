@@ -210,3 +210,7 @@ The reference site leaves a few details open, so we chose:
 | Wrong move: no match | Wrong move: during a penalty | Round summary | Game over |
 |---|---|---|---|
 | ![](docs/screenshots/warning-no-match.png) | ![](docs/screenshots/warning.png) | ![](docs/screenshots/round.png) | ![](docs/screenshots/game-over-bot-wins.png) |
+
+| Game over – saved to Firebase | Game history (Firebase) |
+|---|---|
+| ![](docs/screenshots/game-over-saved.png) | ![](docs/screenshots/history.png) |

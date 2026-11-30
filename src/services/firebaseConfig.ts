@@ -6,15 +6,15 @@
  * (the History screen then explains that Firebase isn't set up).
  */
 export const firebaseConfig = {
-  apiKey: '',
-  authDomain: '',
+  apiKey: 'AIzaSyAPqsGcpxMfJ4DDNnY_ml9e3wTNp5TOcbs',
+  authDomain: 'game502-f17ad.firebaseapp.com',
   // Realtime Database → Data tab → the URL at the top,
   // e.g. https://your-project-default-rtdb.firebaseio.com
-  databaseURL: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: '',
+  databaseURL: 'https://game502-f17ad-default-rtdb.firebaseio.com',
+  projectId: 'game502-f17ad',
+  storageBucket: 'game502-f17ad.firebasestorage.app',
+  messagingSenderId: '496602788554',
+  appId: '1:496602788554:web:4b4f06daa9c3c49f597a33',
 };
 
 /** True once the values needed for the Realtime Database are filled in. */

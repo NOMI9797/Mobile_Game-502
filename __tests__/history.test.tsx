@@ -222,6 +222,9 @@ describe('History screen', () => {
     expect(screen.getByText('2 players · 11 rounds')).toBeOnTheScreen();
     expect(screen.getByText('2 players · 1 round')).toBeOnTheScreen();
     expect(screen.getByText('625 pts')).toBeOnTheScreen();
+    expect(screen.getByText('Nouman (you)')).toBeOnTheScreen();
+    expect(screen.getByText('You')).toBeOnTheScreen(); // not "You (you)"
+    expect(screen.getByText('Nova 🤖')).toBeOnTheScreen();
     expect(screen.getByText('games played')).toBeOnTheScreen();
   });
 

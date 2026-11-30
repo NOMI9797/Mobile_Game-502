@@ -1,0 +1,47 @@
+# Maestro UI test – bonus task: a finished game is saved to Firebase and shows
+# up on the Game history screen. 1 bot; "you" only draw/accept so the game ends fast.
+appId: org.reactjs.native.example.Game502
+name: Finished game is saved and listed in Game history
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Create Room"
+    timeout: 120000
+- tapOn: "Create Room"
+- tapOn: "Remove Rex"
+- tapOn: "Start game"
+- assertVisible: "Round 1"
+- repeat:
+    while:
+      notVisible: "Play again"
+    commands:
+      - runFlow:
+          when:
+            visible: "Next round|Watch the bots finish"
+          commands:
+            - tapOn: "Next round|Watch the bots finish"
+      - runFlow:
+          when:
+            visible: "Accept.*"
+          commands:
+            - tapOn: "Accept.*"
+      - runFlow:
+          when:
+            visible: "Draw a card|No match – draw a card"
+          commands:
+            - tapOn: "Draw a card|No match – draw a card"
+- extendedWaitUntil:
+    visible: "✓ Saved to game history"
+    timeout: 15000
+- takeScreenshot: saved
+- tapOn: "Main menu"
+- tapOn: "Game history"
+- extendedWaitUntil:
+    visible:
+      id: "history-game"
+    timeout: 15000
+- assertVisible: "Nova won"
+- takeScreenshot: history
+- tapOn: "Back"
+- assertVisible: "Create Room"

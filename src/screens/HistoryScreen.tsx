@@ -99,7 +99,7 @@ export default function HistoryScreen({ onBack }: Props) {
             numberOfLines={1}
           >
             {p.name}
-            {p.isHuman ? ' (you)' : ' 🤖'}
+            {p.isHuman ? (p.name === 'You' ? '' : ' (you)') : ' 🤖'}
           </Text>
           <Text style={[styles.playerScore, p.score >= 502 && styles.out]}>
             {p.score} pts
