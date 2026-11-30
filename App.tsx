@@ -1,6 +1,7 @@
 /**
  * App.tsx
- * Root component. Holds which screen is showing (home → room → game) and the
+ * Root component. Holds which screen is showing (home → room → game, or
+ * home → history) and the
  * chosen players. A simple state switch is enough for three screens, so no
  * navigation library is needed.
  *
@@ -12,11 +13,12 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import ErrorBoundary from './src/components/ErrorBoundary';
 import { PlayerSetup } from './src/engine';
 import GameScreen from './src/screens/GameScreen';
+import HistoryScreen from './src/screens/HistoryScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import RoomScreen from './src/screens/RoomScreen';
 import { colors } from './src/theme';
 
-type Screen = 'home' | 'room' | 'game';
+type Screen = 'home' | 'room' | 'game' | 'history';
 
 function App() {
   const [screen, setScreen] = useState<Screen>('home');
@@ -37,7 +39,10 @@ function App() {
         <ErrorBoundary onReset={() => setScreen('home')}>
           {screen === 'home' && (
             <SafeAreaView style={styles.root}>
-              <HomeScreen onCreateRoom={() => setScreen('room')} />
+              <HomeScreen
+                onCreateRoom={() => setScreen('room')}
+                onHistory={() => setScreen('history')}
+              />
             </SafeAreaView>
           )}
           {screen === 'room' && (
@@ -46,6 +51,11 @@ function App() {
                 onStart={startGame}
                 onBack={() => setScreen('home')}
               />
+            </SafeAreaView>
+          )}
+          {screen === 'history' && (
+            <SafeAreaView style={styles.root}>
+              <HistoryScreen onBack={() => setScreen('home')} />
             </SafeAreaView>
           )}
           {screen === 'game' && (

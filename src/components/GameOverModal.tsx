@@ -1,22 +1,38 @@
 /**
  * GameOverModal.tsx
  * Shown when the game ends (phase "gameOver"). Confetti (Lottie) if you won,
- * the "knocked out" animation if a bot won. Offers Play again / Menu.
+ * the "knocked out" animation if a bot won. Shows whether the result was
+ * saved to the Firebase game history. Offers Play again / Menu.
  */
 import LottieView from 'lottie-react-native';
 import React from 'react';
 import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { GameState } from '../engine';
+import { SaveStatus } from '../services/history';
 import { colors, font, radius, spacing } from '../theme';
 import AppButton from './AppButton';
 
 interface Props {
   state: GameState;
+  saveStatus?: SaveStatus;
   onPlayAgain: () => void;
   onMenu: () => void;
 }
 
-export default function GameOverModal({ state, onPlayAgain, onMenu }: Props) {
+const SAVE_TEXT: Record<SaveStatus, string> = {
+  saving: 'Saving to game history…',
+  saved: '✓ Saved to game history',
+  offline: 'No connection – this game was not saved to history',
+  notConfigured: 'Not saved – game history (Firebase) is not set up',
+  error: "Couldn't save this game to history",
+};
+
+export default function GameOverModal({
+  state,
+  saveStatus,
+  onPlayAgain,
+  onMenu,
+}: Props) {
   const visible = state.phase === 'gameOver';
   const winner =
     state.gameWinner !== null ? state.players[state.gameWinner] : null;
@@ -81,6 +97,18 @@ export default function GameOverModal({ state, onPlayAgain, onMenu }: Props) {
               </View>
             ))}
 
+            {saveStatus ? (
+              <Text
+                testID="save-status"
+                style={[
+                  styles.saveStatus,
+                  saveStatus === 'saved' && styles.saved,
+                ]}
+              >
+                {SAVE_TEXT[saveStatus]}
+              </Text>
+            ) : null}
+
             <AppButton
               title="Play again"
               onPress={onPlayAgain}
@@ -130,5 +158,12 @@ const styles = StyleSheet.create({
   place: { color: colors.accent, fontWeight: '900', width: 24 },
   name: { color: colors.text, flex: 1, fontWeight: '700' },
   score: { color: colors.text, fontWeight: '900' },
-  button: { marginTop: spacing.xl, marginBottom: spacing.sm },
+  button: { marginTop: spacing.lg, marginBottom: spacing.sm },
+  saveStatus: {
+    color: colors.textMuted,
+    textAlign: 'center',
+    marginTop: spacing.md,
+    fontSize: font.small,
+  },
+  saved: { color: colors.success, fontWeight: '700' },
 });

@@ -10,6 +10,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "firebase": "13.3.0",
     "lottie-react-native": "^7.5.1",
     "react": "19.3.0",
     "react-native": "0.88.1",

@@ -1,7 +1,7 @@
 /**
  * HomeScreen.tsx
  * First screen: animated Lottie card fan, game title and the "Play 502" card
- * with Create Room and How to play.
+ * with Create Room, How to play and Game history (saved in Firebase).
  */
 import LottieView from 'lottie-react-native';
 import React, { useEffect, useRef, useState } from 'react';
@@ -12,9 +12,10 @@ import { colors, font, radius, spacing } from '../theme';
 
 interface Props {
   onCreateRoom: () => void;
+  onHistory: () => void;
 }
 
-export default function HomeScreen({ onCreateRoom }: Props) {
+export default function HomeScreen({ onCreateRoom, onHistory }: Props) {
   const [showHelp, setShowHelp] = useState(false);
   // Fade + slide the text in when the screen opens.
   const enter = useRef(new Animated.Value(0)).current;
@@ -65,6 +66,13 @@ export default function HomeScreen({ onCreateRoom }: Props) {
           icon="📖"
           variant="secondary"
           onPress={() => setShowHelp(true)}
+          style={styles.help}
+        />
+        <AppButton
+          title="Game history"
+          icon="🏆"
+          variant="secondary"
+          onPress={onHistory}
           style={styles.help}
         />
       </Animated.View>

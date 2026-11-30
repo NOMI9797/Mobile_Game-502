@@ -45,6 +45,13 @@ import {
   turnHint,
 } from '../engine';
 import { useGame } from '../hooks/useGame';
+import {
+  NotConfiguredError,
+  SaveStatus,
+  SaveTimeoutError,
+  buildGameRecord,
+  saveGameRecord,
+} from '../services/history';
 import { colors, font, radius, spacing } from '../theme';
 
 interface Props {
@@ -88,6 +95,34 @@ export default function GameScreen({ setups, onExit }: Props) {
     }
     setWarning(null);
     setMoves(m => [state.message, ...m].slice(0, 3)); // newest first
+  }, [state]);
+
+  // ----- game over → save the result to the Firebase history (once) -----
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>('saving');
+  const savedGame = useRef<GameState | null>(null);
+  const mounted = useRef(true);
+  useEffect(
+    () => () => {
+      mounted.current = false;
+    },
+    [],
+  );
+  useEffect(() => {
+    if (state.phase !== 'gameOver' || savedGame.current === state) return;
+    savedGame.current = state;
+    setSaveStatus('saving');
+    saveGameRecord(buildGameRecord(state))
+      .then(() => mounted.current && setSaveStatus('saved'))
+      .catch(error => {
+        if (!mounted.current) return;
+        setSaveStatus(
+          error instanceof NotConfiguredError
+            ? 'notConfigured'
+            : error instanceof SaveTimeoutError
+            ? 'offline'
+            : 'error',
+        );
+      });
   }, [state]);
 
   // The warning closes by itself after 3.5 seconds (or when tapped).
@@ -465,7 +500,12 @@ export default function GameScreen({ setups, onExit }: Props) {
         onNextRound={game.nextRound}
         onQuit={onExit}
       />
-      <GameOverModal state={state} onPlayAgain={game.restart} onMenu={onExit} />
+      <GameOverModal
+        state={state}
+        saveStatus={saveStatus}
+        onPlayAgain={game.restart}
+        onMenu={onExit}
+      />
     </View>
   );
 }

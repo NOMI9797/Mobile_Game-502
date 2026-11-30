@@ -464,7 +464,9 @@ describe('menus', () => {
 describe('home and room', () => {
   test('Create Room opens the room; How to play opens the rules', async () => {
     const onCreateRoom = jest.fn();
-    await render(<HomeScreen onCreateRoom={onCreateRoom} />);
+    await render(
+      <HomeScreen onCreateRoom={onCreateRoom} onHistory={jest.fn()} />,
+    );
     await press(screen.getByText('Create Room'));
     expect(onCreateRoom).toHaveBeenCalled();
     await press(screen.getByText('How to play'));
