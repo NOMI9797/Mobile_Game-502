@@ -1,0 +1,81 @@
+# Maestro – plays a complete game for the demo video, then shows Game history.
+# Noman Ahmed (human) vs 2 AI bots (Nova, Rex). "Noman" plays properly every
+# turn: a raised (playable) card if there is one, Jacks name Hearts, otherwise
+# accept the penalty or draw. Flat steps (no nested conditions).
+appId: org.reactjs.native.example.Game502
+name: Demo video – full game then Game history
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Create Room"
+    timeout: 120000
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# ---- Create Room: Noman Ahmed + 2 AI bots ----
+- tapOn: "Create Room"
+- tapOn:
+    id: "name-input"
+- inputText: "Noman Ahmed"
+- tapOn: "Your room" # close the keyboard
+- assertVisible: "Players at the table · 3/6"
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn: "Start game"
+- assertVisible: "Round 1"
+
+# ---- Play the whole game ----
+- repeat:
+    while:
+      notVisible: "Play again"
+    commands:
+      - runFlow:
+          when:
+            visible: "Next round|Watch the bots finish"
+          commands:
+            - waitForAnimationToEnd:
+                timeout: 2500 # let the round summary be seen
+            - tapOn: "Next round|Watch the bots finish"
+      - runFlow:
+          when:
+            visible: "Jack played – name a suit"
+          commands:
+            - tapOn: "Hearts"
+      - runFlow:
+          when:
+            visible:
+              id: "playable-.*"
+          commands:
+            - tapOn:
+                id: "playable-.*"
+      - runFlow:
+          when:
+            visible: "Accept.*"
+            notVisible:
+              id: "playable-.*"
+          commands:
+            - tapOn: "Accept.*"
+      - runFlow:
+          when:
+            visible: "No match – draw a card"
+          commands:
+            - tapOn: "No match – draw a card"
+
+# ---- Winner screen: saved to Firebase ----
+- extendedWaitUntil:
+    visible: "✓ Saved to game history"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 4000
+
+# ---- Game history ----
+- tapOn: "Main menu"
+- tapOn: "Game history"
+- extendedWaitUntil:
+    visible:
+      id: "history-game"
+    timeout: 20000
+- assertVisible: "Noman Ahmed.*"
+- waitForAnimationToEnd:
+    timeout: 5000
